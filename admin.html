@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>777Bet - Admin Control Panel</title>
+    <link rel="stylesheet" href="/admin-style.css">
+</head>
+<body>
+
+    <div id="admin-auth" class="auth-container">
+        <h2>777BET CONTROL CORE</h2>
+        <p>Authorized Personnel Terminal Login</p>
+        <input type="text" id="admin-user" placeholder="Admin phone_number" autocomplete="off">
+        <input type="password" id="admin-pass" placeholder="Security Password">
+        <button class="btn-login" onclick="adminLogin()">EXECUTE SECURE LOGIN</button>
+    </div>
+
+    <div id="admin-dashboard" class="dashboard-container">
+        <div class="header-bar">
+            <h2>👑 777WINNER SYSTEM MOTOR CONTROL</h2>
+            <button class="logout-btn" onclick="adminLogout()">Disconnect Session</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><h3>Pending Deposits</h3><p id="count-dep">0</p></div>
+            <div class="stat-card"><h3>Pending Withdrawals</h3><p id="count-wit">0</p></div>
+            <div class="stat-card"><h3>Current Game Period</h3><p id="adm-period">---------</p></div>
+            <div class="stat-card"><h3>Game Countdown</h3><p id="adm-timer">00:00</p></div>
+        </div>
+
+        <div class="cheat-status-bar" style="background:#334155; padding:12px; border-radius:8px; margin-bottom:20px; color:#fff;">
+            🚨 Active Prediction Cheat State: <span id="active-cheat-status" style="font-weight:bold; color:#f59e0b;">None (System Auto Mode)</span>
+        </div>
+
+        <div class="tab-bar">
+            <button id="tab-btn-deposits" class="tab-btn" onclick="switchAdminTab('deposits')">📥 Deposits Pool</button>
+            <button id="tab-btn-withdrawals" class="tab-btn" onclick="switchAdminTab('withdrawals')">📤 Withdrawals Pool</button>
+            <button id="tab-btn-users" class="tab-btn" onclick="switchAdminTab('users')">👥 Registered Users</button>
+            <button id="tab-btn-livepool" class="tab-btn" onclick="switchAdminTab('livepool')">🎯 Live Bet Pools & Cheats</button>
+            <button id="tab-btn-history" class="tab-btn" onclick="switchAdminTab('history')">📜 Game History</button>
+            <button id="tab-btn-settings" class="tab-btn" onclick="switchAdminTab('settings')">⚙️ Global Configuration</button>
+        </div>
+
+        <div id="tab-deposits" class="tab-content">
+            <h3>Pending Ledger Deposit Approvals</h3>
+            <table>
+                <thead>
+                    <tr><th>User Details</th><th>Amount</th><th>TXID</th><th>Image</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admin-dep-list"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-withdrawals" class="tab-content">
+            <h3>Pending Cash-Out Transactions</h3>
+            <table>
+                <thead>
+                    <tr><th>UID</th><th>Amount</th><th>TRC20 Address</th><th>Date</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admin-wit-list"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-users" class="tab-content">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3>Active Registered Accounts</h3>
+                <input type="text" id="user-search" onkeyup="filterUsersTable()" placeholder="🔍 Search User...">
+            </div>
+            <table>
+                <thead>
+                    <tr><th>UID</th><th>phone_number</th><th>Coins</th><th>USDT Value</th><th>Referral</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admin-user-list"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-livepool" class="tab-content">
+            <h3>🔴 REAL-TIME PLACED BET FLOW</h3>
+            <div style="display:flex; gap:10px; text-align:center; color:white; margin:15px 0;">
+                <div style="background:#15803d; flex:1; padding:10px; border-radius:5px;">Green: $<span id="pool-green-amount">0</span> (<span id="pool-green-count">0</span>)</div>
+                <div style="background:#6b21a8; flex:1; padding:10px; border-radius:5px;">Violet: $<span id="pool-violet-amount">0</span> (<span id="pool-violet-count">0</span>)</div>
+                <div style="background:#b91c1c; flex:1; padding:10px; border-radius:5px;">Red: $<span id="pool-red-amount">0</span> (<span id="pool-red-count">0</span>)</div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:5px; text-align:center; color:#fff; margin-bottom:20px;">
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">0: $<span id="pool-num-0">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">1: $<span id="pool-num-1">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">2: $<span id="pool-num-2">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">3: $<span id="pool-num-3">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">4: $<span id="pool-num-4">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">5: $<span id="pool-num-5">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">6: $<span id="pool-num-6">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">7: $<span id="pool-num-7">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">8: $<span id="pool-num-8">0</span></div>
+                <div style="background:#0f172a; padding:5px; border-radius:3px;">9: $<span id="pool-num-9">0</span></div>
+            </div>
+
+            <h3>🎯 FORCE ALGORITHM OUTCOME</h3>
+            <div style="display:flex; gap:10px;">
+                <button onclick="setNextManualResult('green')" style="background:#16a34a; color:white; padding:10px; border:none; cursor:pointer; font-weight:bold; flex:1;">FORCE GREEN</button>
+                <button onclick="setNextManualResult('violet')" style="background:#7c3aed; color:white; padding:10px; border:none; cursor:pointer; font-weight:bold; flex:1;">FORCE VIOLET</button>
+                <button onclick="setNextManualResult('red')" style="background:#dc2626; color:white; padding:10px; border:none; cursor:pointer; font-weight:bold; flex:1;">FORCE RED</button>
+                <button onclick="setNextManualResult('clear')" style="background:#475569; color:white; padding:10px; border:none; cursor:pointer; font-weight:bold; flex:1;">AUTO MODE</button>
+            </div>
+        </div>
+
+        <div id="tab-history" class="tab-content">
+            <h3>📜 Global Server Period Win Log History</h3>
+            <table>
+                <thead>
+                    <tr><th>Period ID</th><th>Winning Node</th><th>Total Pool Staked</th><th>System Net P/L</th></tr>
+                </thead>
+                <tbody id="admin-history-list"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-settings" class="tab-content">
+            <h3>⚙️ SYSTEM ENV TUNER</h3>
+            <div style="margin-bottom:10px;">
+                <label style="color:#fff;">Master TRC20 Gateway Address:</label><br>
+                <input type="text" id="cfg-trc20" style="width:100%; padding:10px; margin-top:5px; background:#0f172a; color:#fff; border:1px solid #475569; border-radius:4px;">
+            </div>
+            <div style="margin-bottom:15px;">
+                <label style="color:#fff;">Official Telegram Group Support URL:</label><br>
+                <input type="text" id="cfg-tg" style="width:100%; padding:10px; margin-top:5px; background:#0f172a; color:#fff; border:1px solid #475569; border-radius:4px;">
+            </div>
+            <button onclick="saveSystemConfig()" style="background:#10b981; color:white; padding:10px 25px; border:none; border-radius:4px; font-weight:bold; cursor:pointer;">SAVE CONFIG</button>
+        </div>
+    </div>
+
+    <div id="reject-modal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:9999;">
+        <div style="background:#1e293b; padding:20px; border-radius:8px; width:320px; text-align:center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <h3 style="color:#fff; margin-top:0;">Decline Request</h3>
+            <input type="hidden" id="reject-tx-id">
+            <input type="hidden" id="reject-tx-type">
+            <textarea id="reject-reason" placeholder="State reason for decline..." style="width:100%; height:70px; margin:12px 0; padding:8px; background:#0f172a; color:#fff; border:1px solid #475569; border-radius:4px; resize:none;"></textarea>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button onclick="confirmRejectionAction()" style="background:#ef4444; color:white; padding:8px 15px; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">Reject</button>
+                <button onclick="closeRejectModal()" style="background:#475569; color:white; padding:8px 15px; border:none; border-radius:4px; cursor:pointer;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin_script.js"></script>
+</body>
+</html>

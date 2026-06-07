@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>777Bet - Pro Gaming & Wallet Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="view-auth" class="page-view active">
+        <div class="auth-container" style="max-width: 400px; margin: 60px auto; background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+            <h2 id="auth-title" style="text-align: center; color: var(--gold); margin-bottom: 20px;">777Bet Login</h2>
+            
+            <div id="login-form-box">
+                <div class="form-group">
+                    <label>phone_number / Phone</label>
+                    <input type="text" id="login-phone_number" placeholder="Enter phone_number">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password">
+                </div>
+                <button class="submit-action-btn" onclick="loginAction()" style="margin-top: 10px;">Sign In</button>
+                <p style="text-align: center; margin-top: 15px; font-size: 14px; color: var(--text-muted);">
+                    Don't have an account? <a href="#" onclick="toggleAuthMode('register')" style="color: #3b82f6; text-decoration: none; font-weight: bold;">Register Here</a>
+                </p>
+            </div>
+
+            <div id="register-form-box" style="display: none;">
+                <div class="form-group">
+                    <label>phone_number</label>
+                    <input type="text" id="reg-phone_number" placeholder="Choose a phone_number">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Create strong password">
+                </div>
+                <div class="form-group">
+                    <label>Referral Code (Optional)</label>
+                    <input type="text" id="reg-ref" placeholder="Enter invite code if any">
+                </div>
+                <button class="submit-action-btn" onclick="registerAction()" style="margin-top: 10px; background: #3b82f6;">Create Account</button>
+                <p style="text-align: center; margin-top: 15px; font-size: 14px; color: var(--text-muted);">
+                    Already have an account? <a href="#" onclick="toggleAuthMode('login')" style="color: #10b981; text-decoration: none; font-weight: bold;">Login Here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="view-game" class="page-view">
+        <div class="header">
+            <div class="balance-box">
+                <span class="game-brand">777bet</span>
+                <small>User ID: <span id="game-uid">Loading...</span></small>
+                <p><span id="user-coins">0.00</span> Coins</p>
+                <small class="usdt-sub">≈ <span id="user-usdt">0.00</span> USDT</small>
+            </div>
+            <div id="phone_number-display">👤 Loading...</div>
+        </div>
+
+        <div class="game-status-card">
+            <div>
+                <span class="label-text">Period ID</span>
+                <div id="current-period">---------</div>
+            </div>
+            <div class="timer-box">
+                <span class="label-text">Remaining Time</span>
+                <div id="game-timer">00:00</div>
+            </div>
+        </div>
+
+        <div class="color-buttons">
+            <button class="btn btn-green" onclick="openBetModal('green')">Join Green</button>
+            <button class="btn btn-violet" onclick="openBetModal('violet')">Join Violet</button>
+            <button class="btn btn-red" onclick="openBetModal('red')">Join Red</button>
+        </div>
+
+        <div class="number-buttons">
+            <button class="btn-num" onclick="openBetModal('0')">0</button>
+            <button class="btn-num" onclick="openBetModal('1')">1</button>
+            <button class="btn-num" onclick="openBetModal('2')">2</button>
+            <button class="btn-num" onclick="openBetModal('3')">3</button>
+            <button class="btn-num" onclick="openBetModal('4')">4</button>
+            <button class="btn-num" onclick="openBetModal('5')">5</button>
+            <button class="btn-num" onclick="openBetModal('6')">6</button>
+            <button class="btn-num" onclick="openBetModal('7')">7</button>
+            <button class="btn-num" onclick="openBetModal('8')">8</button>
+            <button class="btn-num" onclick="openBetModal('9')">9</button>
+        </div>
+
+        <h3 class="section-title">Recent Results Period History</h3>
+        <div class="balls-container" id="recent-balls-row"></div>
+
+        <div class="tabs-sub">
+            <button id="sub-tab-game" class="tab-sub-btn active" onclick="switchSubTab('game-history')">Game History</button>
+            <button id="sub-tab-my" class="tab-sub-btn" onclick="switchSubTab('my-history')">My Bet History</button>
+        </div>
+
+        <div id="game-history" class="sub-tab-content active">
+            <div id="global-history-list">Loading periods...</div>
+        </div>
+        <div id="my-history" class="sub-tab-content">
+            <div id="my-history-list">Loading your bets...</div>
+        </div>
+    </div>
+
+
+    <div id="view-wallet" class="page-view">
+        <div class="wallet-top-card">
+            <h2>Wallet Dashboard</h2>
+            <div class="wallet-balance-display">
+                <span id="wallet-coins">0.00</span> <small>Coins</small>
+            </div>
+            <button class="history-corner-btn" onclick="openTxHistoryModal()">📜 History</button>
+        </div>
+
+        <div class="wallet-action-container">
+            <div class="wallet-tabs">
+                <button id="w-tab-dep" class="w-tab-btn active" onclick="switchWalletTab('deposit')">Deposit USDT</button>
+                <button id="w-tab-wit" class="w-tab-btn" onclick="switchWalletTab('withdraw')">Withdrawal</button>
+            </div>
+
+            <div id="wallet-dep-content" class="w-content active">
+                <div class="form-group">
+                    <label>TRC20 Address (Copy & Send USDT)</label>
+                    <div class="copy-input-group">
+                        <input type="text" id="deposit-trc20-address" readonly value="Loading...">
+                        <button onclick="copyTRC20Address()">Copy</button>
+                    </div>
+                </div>
+                <div class="info-alert">⚠️ Minimum Deposit Amount: <b>15 USDT</b> (1 USDT = 100 Coins)</div>
+                <div class="form-group">
+                    <label>USDT Amount Transferred</label>
+                    <input type="number" id="dep-amount" placeholder="Minimum 15">
+                </div>
+                <div class="form-group">
+                    <label>Transaction ID / TXID</label>
+                    <input type="text" id="dep-txid" placeholder="Paste TXID hash here">
+                </div>
+                <div class="form-group">
+                    <label>Upload Payment Screenshot</label>
+                    <input type="file" id="dep-screenshot" accept="image/*">
+                </div>
+                <button class="submit-action-btn" onclick="submitDepositForm()">Submit Deposit Request</button>
+            </div>
+
+            <div id="wallet-wit-content" class="w-content">
+                <div class="info-alert">💸 Minimum Withdrawal: <b>20 USDT</b>. Funding Gas Fee: <b>10 USDT</b> will be charged.</div>
+                <div class="form-group">
+                    <label>USDT Amount to Withdraw</label>
+                    <input type="number" id="wit-amount" placeholder="Minimum 20">
+                </div>
+                <div class="form-group">
+                    <label>Your TRC20 Address</label>
+                    <input type="text" id="wit-trc20" placeholder="Enter your TRC20 destination address">
+                </div>
+                <button class="submit-action-btn" onclick="submitWithdrawForm()">Submit Withdrawal</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="view-profile" class="page-view">
+        <div class="profile-card">
+            <div class="avatar-circle">👤</div>
+            <h2 id="prof-phone_number">phone_number</h2>
+            <p>Account Status: <span class="badge-active">Active</span></p>
+        </div>
+
+        <div class="commission-box">
+            <h3>Referral Commission Earnings</h3>
+            <div class="comm-amt"><span id="comm-balance">0.00</span> USDT</div>
+            <small>Note: Commission claims open daily after 9:30 PM only.</small>
+            <button id="claim-btn" class="claim-action-btn" onclick="claimCommissionAction()">Claim to Wallet</button>
+        </div>
+
+        <div class="cs-container">
+            <h3>Need Help?</h3>
+            <a id="tg-cs-link" href="#" target="_blank" class="cs-btn-tg">💬 Contact Live Telegram Support</a>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button class="submit-action-btn" onclick="logoutAction()" style="background: var(--red);">🏃‍♂️ Logout Account</button>
+        </div>
+    </div>
+
+
+    <div id="tx-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Deposit & Withdrawal Logs</h3>
+                <button onclick="closeTxHistoryModal()">✖</button>
+            </div>
+            <div id="tx-history-modal-list" class="modal-body">
+                Loading history items...
+            </div>
+        </div>
+    </div>
+
+
+    <div class="bottom-nav">
+        <button id="nav-game" class="nav-item active" onclick="navigateToPage('game')">
+            <span class="nav-icon">🎮</span><br>Game
+        </button>
+        <button id="nav-wallet" class="nav-item" onclick="navigateToPage('wallet')">
+            <span class="nav-icon">💼</span><br>Wallet
+        </button>
+        <button id="nav-profile" class="nav-item" onclick="navigateToPage('profile')">
+            <span class="nav-icon">👤</span><br>Profile
+        </button> 
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

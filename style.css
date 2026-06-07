@@ -1,0 +1,638 @@
+/* ==========================================================================
+   1. CORE VARIABLES & GLOBAL RESET (මූලික සැකසුම්)
+   ========================================================================== */
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --green: #10b981;
+    --red: #ef4444;
+    --violet: #8b5cf6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --gold: #f59e0b;
+    --blue: #3b82f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 15px;
+    padding-bottom: 90px; /* යට තියෙන Navigation බාර් එකට යට නොවෙන්න ඉඩ තැබීම */
+}
+
+/* ==========================================================================
+   2. PAGE VIEWS MANAGER (පේජ් මාරු කරන පාලකය)
+   ========================================================================== */
+.page-view {
+    display: none; /* සාමාන්‍යයෙන් හැම පේජ් එකක්ම හන්ගනවා */
+}
+
+.page-view.active {
+    display: block; /* Active පේජ් එක විතරක් පෙන්වනවා */
+}
+
+/* ==========================================================================
+   3. AUTHENTICATION SYSTEM (LOGIN & REGISTER UI)
+   ========================================================================== */
+.auth-container {
+    max-width: 400px;
+    margin: 40px auto;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border: 1px solid #334155;
+}
+
+/* FORM LAYOUTS */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* ==========================================================================
+   4. GAME MODULE UI (ගේම් එකේ පෙනුම)
+   ========================================================================== */
+.game-brand {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.usdt-sub {
+    color: #64748b;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* PROFILE HEADER TOP */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: var(--card-bg);
+    padding: 15px 20px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #334155;
+}
+
+.balance-box p {
+    margin: 5px 0 2px 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+#phone_number-display {
+    font-weight: 600;
+    color: #cbd5e1;
+    background: #334155;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* TIMER & PERIOD ROW */
+.game-status-card {
+    background: var(--card-bg);
+    padding: 18px 20px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border: 1px solid #334155;
+}
+
+.label-text {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+#current-period {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+}
+
+.timer-box {
+    text-align: right;
+}
+
+#game-timer {
+    margin-top: 5px;
+    font-size: 30px;
+    font-weight: bold;
+    font-family: monospace;
+    color: var(--green);
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+/* COLOR SELECTION BUTTONS */
+.color-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn-green { background: linear-gradient(135deg, #10b981, #059669); }
+.btn-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.btn-violet { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.btn:active { transform: scale(0.96); opacity: 0.9; }
+
+/* NUMBER GRID BUTTONS */
+.number-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.btn-num {
+    background: #334155;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.1s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.btn-num:active { transform: scale(0.9); background: #475569; }
+
+/* RECENT BALL BUBBLES VISUALS */
+.section-title {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.balls-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: var(--card-bg);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    min-height: 35px;
+}
+
+.ball {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    color: white;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.3);
+}
+
+.bg-green { background: radial-gradient(circle at 30% 30%, #34d399, #059669); }
+.bg-red { background: radial-gradient(circle at 30% 30%, #f87171, #dc2626); }
+.bg-violet { background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed); }
+
+/* SUB TABS ENGINE (HISTORY TABS) */
+.tabs-sub {
+    display: flex;
+    background: var(--card-bg);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid #334155;
+}
+
+.tab-sub-btn {
+    flex: 1;
+    padding: 12px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-sub-btn.active {
+    background: #334155;
+    color: white;
+    border-bottom: 3px solid var(--blue);
+}
+
+.sub-tab-content {
+    display: none;
+    background: var(--card-bg);
+    padding: 10px 15px;
+    border-radius: 12px;
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid #334155;
+}
+
+.sub-tab-content.active {
+    display: block;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #334155;
+    font-size: 14px;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================================================
+   5. WALLET INTERFACE SYSTEM (තැන්පතු සහ ආපසු ගැනීම්)
+   ========================================================================== */
+.wallet-top-card {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    padding: 25px;
+    border-radius: 16px;
+    position: relative;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(37,  99, 235, 0.3);
+}
+
+.wallet-top-card h2 {
+    font-size: 18px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.wallet-balance-display {
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    margin-top: 10px;
+}
+
+.wallet-balance-display small {
+    font-size: 16px;
+    color: #93c5fd;
+}
+
+.history-corner-btn {
+    position: absolute;
+    top: 22px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.history-corner-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* DEPOSIT & WITHDRAW SWITCH */
+.wallet-tabs {
+    display: flex;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.w-tab-btn {
+    flex: 1;
+    padding: 14px;
+    background: var(--card-bg);
+    border: 1px solid #334155;
+    color: var(--text-muted);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.w-tab-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.w-content {
+    display: none;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.w-content.active {
+    display: block;
+}
+
+/* COPY LINK INTERFACE */
+.copy-input-group {
+    display: flex;
+}
+
+.copy-input-group input {
+    border-radius: 8px 0 0 8px;
+}
+
+.copy-input-group button {
+    background: #475569;
+    color: white;
+    border: none;
+    padding: 0 18px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.copy-input-group button:hover { background: #64748b; }
+
+.info-alert {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid var(--gold);
+    padding: 12px 15px;
+    color: #fcd34d;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.submit-action-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--green);
+    border: none;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.2s;
+}
+
+.submit-action-btn:hover { opacity: 0.9; }
+
+/* ==========================================================================
+   6. PROFILE & REFERRAL GRAPHICS (ප්‍රොෆයිල් සහ රෙෆරල්)
+   ========================================================================== */
+.profile-card {
+    background: var(--card-bg);
+    padding: 25px;
+    text-align: center;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #334155;
+}
+
+.avatar-circle {
+    width: 75px;
+    height: 75px;
+    background: #334155;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.profile-card h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.badge-active {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* REFERRAL BOX SYSTEM */
+.commission-box {
+    background: linear-gradient(135deg, #6d28d9, #4c1d95);
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(109,  40, 217, 0.25);
+}
+
+.commission-box h3 {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+.comm-amt {
+    font-size: 34px;
+    font-weight: bold;
+    margin: 8px 0;
+    color: #ddd6fe;
+}
+
+.claim-action-btn {
+    margin-top: 8px;
+    padding: 10px 24px;
+    background: white;
+    color: #6d28d9;
+    border: none;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* CUSTOMER SERVICES HELP PANEL */
+.cs-container {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+.cs-container h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+}
+
+.cs-btn-tg {
+    display: block;
+    padding: 12px;
+    background: #0284c7;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.cs-btn-tg:hover { background: #0369a1; }
+
+/* ==========================================================================
+   7. DIALOG OVERLAY MODAL SYSTEM (ඉතිහාස විස්තර මෝඩල් එක)
+   ========================================================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,  0,  0,  0.8);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.active {
+    display: flex; /* බටන් එක එබුවාම මැදින් මතුවීමට */
+}
+
+.modal-content {
+    background: var(--card-bg);
+    width: 92%;
+    max-width: 440px;
+    border-radius: 14px;
+    padding: 22px;
+    border: 1px solid #475569;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 12px;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    color: var(--gold);
+}
+
+.modal-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-body {
+    max-height: 320px;
+    overflow-y: auto;
+    padding-top: 10px;
+}
+
+/* ==========================================================================
+   8. 🗺️ FIXED BOTTOM NAVIGATION BAR (යට තියෙන මෙනු බාර් එක)
+   ========================================================================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%;
+    height: 68px;
+    background: #1e293b;
+    border-top: 1px solid #334155;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.25);
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+    flex: 1;
+    height: 100%;
+    padding-top: 12px;
+    transition: color 0.2s;
+}
+
+.nav-item.active {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.nav-icon {
+    font-size: 20px;
+    display: inline-block;
+    margin-bottom: 2px;
+}
+
+/* STATUS TEXT COLOURS */
+.win-text { color: var(--green); font-weight: bold; }
+.loss-text { color: var(--red); font-weight: bold; }
+.pending-text { color: var(--gold); font-weight: 500; }
